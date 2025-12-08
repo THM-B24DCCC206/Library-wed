@@ -1,4 +1,4 @@
-// src/components/SidebarMenuItem.jsx (Cập nhật Font Size và Weight)
+
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 

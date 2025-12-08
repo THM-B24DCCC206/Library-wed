@@ -1,4 +1,4 @@
-// src/context/SearchContext.jsx
+
 import React, { createContext, useState, useContext } from 'react';
 
 const SearchContext = createContext();
@@ -10,7 +10,7 @@ export const SearchProvider = ({ children }) => {
 
     const value = {
         searchTerm,
-        setSearchTerm, // Cho phép component nào cũng có thể đặt giá trị tìm kiếm mới
+        setSearchTerm, 
     };
 
     return (

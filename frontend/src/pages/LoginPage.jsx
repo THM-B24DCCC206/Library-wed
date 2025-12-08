@@ -1,8 +1,8 @@
-// frontend/src/pages/LoginPage.jsx
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { login } from '../services/authService'; 
-import { useAuth } from '../components/AuthContext.jsx'; // 👈 IMPORT CONTEXT
+import { useAuth } from '../components/AuthContext.jsx'; 
 
 const LoginPage = () => {
     const [email, setEmail] = useState('');
@@ -10,7 +10,7 @@ const LoginPage = () => {
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
     
-    // Lấy hàm signIn từ Auth Context để cập nhật trạng thái toàn cục
+    
     const { signIn } = useAuth(); 
 
     const handleLogin = async (e) => {
@@ -18,23 +18,21 @@ const LoginPage = () => {
         setIsLoading(true);
         
         try {
-            // GỌI API LOGIN THẬT
             const result = await login(email, password); 
             
-            // CẬP NHẬT CONTEXT VÀ LƯU TRỮ TRẠNG THÁI
             signIn(result.user); 
             
             alert(`Đăng nhập thành công! Chào mừng, ${result.user.username || result.user.email}.`);
             
-            // Chuyển hướng tùy theo vai trò
+            
             if (result.user.role === 'Admin') {
-                navigate('/admin'); // Chuyển đến trang Admin
+                navigate('/admin'); 
             } else {
-                navigate('/'); // Chuyển đến trang chủ Client
+                navigate('/'); 
             }
             
         } catch (error) {
-            // Xử lý lỗi 401 Unauthorized (Sai email/mật khẩu)
+           
             console.error('Login error:', error);
             alert(error.response?.data?.message || "Đăng nhập thất bại. Vui lòng kiểm tra email và mật khẩu.");
         } finally {

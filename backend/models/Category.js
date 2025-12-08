@@ -1,4 +1,4 @@
-// backend/models/Category.js
+
 const db = require('../config/db');
 
 exports.findAll = async () => {
@@ -29,7 +29,6 @@ exports.update = async (id, categoryName) => {
 };
 
 exports.delete = async (id) => {
-    // Categories table in schema doesn't have is_active; do hard delete
     const [result] = await db.query('DELETE FROM Categories WHERE category_id = ?', [id]);
     return result.affectedRows;
 };

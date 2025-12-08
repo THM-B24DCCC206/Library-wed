@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../components/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { getLoans, processReturn } from '../services/loanService';
+import { getLoans, processReturn, updateDueDate } from '../services/loanService';
 import PartialReturnModal from '../components/PartialReturnModal';
 
 const LoanHistoryPage = () => {
@@ -72,6 +72,38 @@ const LoanHistoryPage = () => {
     }
   };
 
+  // Xóa 1 mục lịch sử trên giao diện (client-side)
+  const handleDeleteLoan = async (loanId) => {
+    if (!window.confirm('Bạn có chắc chắn muốn xóa mục lịch sử mượn này không ?')) return;
+    // Hiện tại backend không có endpoint DELETE /api/loans/:id, nên ta xóa client-side
+    setLoans(prev => prev.filter(l => l.id !== loanId));
+  };
+
+  // Thay đổi ngày trả
+  const handleEditDueDate = async (loan) => {
+    // Prompt user for new date in YYYY-MM-DD format (prefill current due_date)
+    const current = loan.due_date ? new Date(loan.due_date).toISOString().slice(0,10) : '';
+    const input = window.prompt('Nhập ngày trả mới (YYYY-MM-DD):', current);
+    if (!input) return;
+    // Basic validation YYYY-MM-DD
+    const iso = input.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      alert('Định dạng ngày không hợp lệ. Vui lòng dùng YYYY-MM-DD.');
+      return;
+    }
+    try {
+      await updateDueDate(loan.id, iso);
+      // reload loans
+      const allLoans = await getLoans();
+      const userLoans = allLoans.filter(l => l.user_id === user.id);
+      setLoans(userLoans);
+      alert('Cập nhật ngày trả thành công.');
+    } catch (err) {
+      console.error(err);
+      alert('Cập nhật ngày trả thất bại: ' + (err.response?.data?.message || err.message));
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="max-w-6xl mx-auto px-4">
@@ -112,7 +144,19 @@ const LoanHistoryPage = () => {
               const isOverdue = loan.status === 'Approved' && daysRemaining < 0;
 
               return (
-                <div key={loan.id} className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all overflow-hidden border border-gray-100">
+                <div key={loan.id} className="relative bg-white rounded-xl shadow-sm hover:shadow-lg transition-all overflow-hidden border border-gray-100">
+                  {/* Delete X positioned top-right */}
+                  <button
+                    onClick={() => handleDeleteLoan(loan.id)}
+                    className="absolute right-3 top-3 inline-flex items-center justify-center w-7 h-7 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 transition"
+                    title="Xóa lịch sử"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
+
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between p-6 gap-4">
                     
                     {/* Book Info with Cover */}
@@ -143,9 +187,21 @@ const LoanHistoryPage = () => {
                               <p className="text-gray-600 text-xs">Ngày mượn</p>
                               <p className="font-semibold text-gray-900">{borrowDate.toLocaleDateString('vi-VN')}</p>
                             </div>
-                            <div className="bg-red-50 rounded-lg p-2">
+                            <div className="bg-red-50 rounded-lg p-2 relative">
                               <p className="text-gray-600 text-xs">Ngày trả</p>
-                              <p className="font-semibold text-gray-900">{dueDate.toLocaleDateString('vi-VN')}</p>
+                              <div className="flex items-center justify-between">
+                                <p className="font-semibold text-gray-900">{dueDate.toLocaleDateString('vi-VN')}</p>
+                                <button
+                                  onClick={() => handleEditDueDate(loan)}
+                                  className="ml-2 inline-flex items-center justify-center w-7 h-7 rounded-md text-gray-500 hover:text-indigo-700 hover:bg-indigo-50 transition"
+                                  title="Chỉnh ngày trả"
+                                >
+                                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                  </svg>
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>

@@ -1,11 +1,10 @@
-// backend/models/Book.js
+
 const db = require('../config/db');
 
 // --- HÀM FIND ALL (Lấy danh sách Sách) ---
 exports.findAll = async () => {
     try {
-        // Truy vấn này sử dụng JOIN để lấy tên thể loại (Category name) và
-        // lấy các cột cần thiết cho Frontend (available_quantity, cover_url).
+        
         const [rows] = await db.query(
             `SELECT 
                 b.book_id AS id, 

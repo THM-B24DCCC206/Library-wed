@@ -1,4 +1,4 @@
-// src/pages/UserManagementPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import UserDetailModal from '../components/UserDetailModal.jsx';
 import { getUsers, deleteUser, updateUser } from '../services/userService';
@@ -10,7 +10,7 @@ const UserManagementPage = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Fetch users khi component mount
+
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -28,13 +28,13 @@ const UserManagementPage = () => {
     fetchUsers();
   }, []);
 
-  // Xử lý khi nhấn Xem Chi tiết
+  
   const handleViewDetails = (user) => {
     setSelectedUser(user);
     setIsModalOpen(true);
   };
   
-  // Xử lý thay đổi vai trò
+  
   const handleRoleChange = async (userId, newRole) => {
     try {
       const user = users.find(u => u.id === userId);

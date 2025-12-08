@@ -28,17 +28,14 @@ function App() {
   return (
     <Routes>
       
-      {/* ======================================================================= */}
-      {/* 1. TOÀN MÀN HÌNH (NO LAYOUT) ROUTES - CHO ĐĂNG NHẬP/ĐĂNG KÝ */}
-      {/* ======================================================================= */}
-      <Route path="/login" element={<LoginPage />} />       {/* Tách khỏi ClientLayout */}
-      <Route path="/register" element={<RegisterPage />} />   {/* Tách khỏi ClientLayout */}
-      <Route path="/profile" element={<UserDashboard />} />   {/* Trang dashboard với sidebar */}
       
+      {/* 1. TOÀN MÀN HÌNH  - CHO ĐĂNG NHẬP/ĐĂNG KÝ */}
+      <Route path="/login" element={<LoginPage />} />       
+      <Route path="/register" element={<RegisterPage />} />   
+      <Route path="/profile" element={<UserDashboard />} />   
       
-      {/* ======================================================================= */}
-      {/* 2. CLIENT ROUTES (Dùng ClientLayout - Có Header/Banner) */}
-      {/* ======================================================================= */}
+     
+      {/* 2. CLIENT ROUTES  */}
       <Route element={<ClientLayout />}>
         
         {/* Trang chủ */}
@@ -51,9 +48,8 @@ function App() {
         <Route path="/history" element={<LoanHistoryPage />} />
       </Route>
       
-      {/* ======================================================================= */}
+
       {/* 3. ADMIN ROUTES (Giao diện Quản lý) */}
-      {/* ======================================================================= */}
       <Route path="/admin" element={<AdminLayout />}> 
         
         <Route index element={<Dashboard />} /> 

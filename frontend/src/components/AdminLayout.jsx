@@ -1,4 +1,4 @@
-// src/components/AdminLayout.jsx
+
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import SidebarMenuItem from './SidebarMenuItem.jsx'; 
@@ -16,7 +16,6 @@ const adminNavItems = [
     ] 
   },
   { name: 'Quản lý danh mục', path: '/admin/categories', icon: '🏷️' }, 
-  { name: 'Quản lý thẻ', path: '/admin/card-management', icon: '💳' },
   { name: 'Quản lý mượn trả', path: '/admin/loans', icon: '📜' },
   { name: 'Quản lý người đọc', path: '/admin/users', icon: '👥' },
   
@@ -27,7 +26,7 @@ const AdminLayout = () => {
   return (
     <div className="flex min-h-screen">
 
-      {/* Sidebar: single column with icons + labels (compact, like reference image) */}
+      {/* Sidebar */}
       <aside className="w-64 min-h-screen bg-white sticky top-0 border-r border-gray-200">
         <div className="bg-blue-600 text-white p-4">
           <div>

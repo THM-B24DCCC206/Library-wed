@@ -1,22 +1,15 @@
-// src/pages/BookCatalogPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import BookCard from '../components/BookCard.jsx';
 import Modal from '../components/Modal.jsx';
 import LoanRequestForm from '../components/LoanRequestForm.jsx';
-// Import Context Hook để đọc giá trị tìm kiếm từ Header
 import { useSearch } from '../components/SearchContext.jsx'; 
-// Import Service API
 import { getBooks } from '../services/bookService.js'; 
 
 const BookCatalogPage = () => {
-    // ĐỌC GIÁ TRỊ TÌM KIẾM TỪ CONTEXT
     const { searchTerm } = useSearch(); 
-    
-    // Khởi tạo books là mảng rỗng để an toàn
     const [books, setBooks] = useState([]); 
     const [isLoading, setIsLoading] = useState(true); 
-    
-    // States cho Modal Yêu cầu Mượn
     const [isLoanModalOpen, setIsLoanModalOpen] = useState(false); 
     const [bookToLoan, setBookToLoan] = useState(null);
     const [loanMessage, setLoanMessage] = useState('');
@@ -27,7 +20,6 @@ const BookCatalogPage = () => {
             setIsLoading(true);
             try {
                 const data = await getBooks();
-                // Đảm bảo data là mảng, nếu không phải thì dùng mảng rỗng (Sửa lỗi TypeError)
                 setBooks(Array.isArray(data) ? data : []); 
             } catch (error) {
                 console.error("Lỗi tải sách từ API:", error);
@@ -38,10 +30,9 @@ const BookCatalogPage = () => {
         fetchBooks();
     }, []); 
 
-    // --- LỌC SÁCH DỰA TRÊN searchTerm từ Context ---
+    // --- LỌC SÁCH  ---
     const filteredBooks = Array.isArray(books) 
         ? books.filter(book =>
-            // Đã thêm kiểm tra an toàn cho title và author
             (book.title && book.title.toLowerCase().includes(searchTerm.toLowerCase())) ||
             (book.author && book.author.toLowerCase().includes(searchTerm.toLowerCase()))
         )
@@ -64,7 +55,6 @@ const BookCatalogPage = () => {
 
     const handleLoanSuccess = (message) => {
         setLoanMessage(message);
-        // Có thể thêm logic tự động đóng Modal sau X giây ở đây
     };
 
     return (
@@ -72,7 +62,7 @@ const BookCatalogPage = () => {
                 <h1 className="text-3xl font-bold text-gray-800 mb-2">Tất cả Sách trong Thư viện</h1>
                 <p className="text-gray-600 mb-4">Khám phá kho sách — tìm được là mượn ngay!</p>
 
-                {/* Summary bar: count + sort */}
+                {/* Summary bar */}
                 <div className="flex items-center justify-between mb-6 gap-4">
                     <div className="text-sm text-gray-600">Hiển thị <span className="font-semibold text-gray-800">{filteredBooks.length}</span> kết quả</div>
                     <div className="flex items-center gap-2">
@@ -99,7 +89,7 @@ const BookCatalogPage = () => {
                             key={book.id} 
                             book={book} 
                             onBorrow={() => handleBorrow(book.id)} 
-                            isAdminView={false} // View người dùng
+                            isAdminView={false} 
                         />
                     ))}
                 </div>

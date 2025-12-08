@@ -1,4 +1,4 @@
-// frontend/src/services/bookService.js
+
 import axios from 'axios';
 
 const API_BASE_URL = 'http://localhost:5000/api'; 
@@ -23,12 +23,12 @@ export const addBook = async (bookData) => {
     }
 };
 
-// ... (Thêm updateBook và deleteBook nếu cần)
+
 export const deleteBook = async (bookId) => {
     try {
-        // Gọi API DELETE /api/books/:id
+        
         await axios.delete(`${API_BASE_URL}/books/${bookId}`);
-        return true; // Trả về true nếu xóa thành công
+        return true; 
     } catch (error) {
         console.error(`Lỗi khi xóa sách ID ${bookId}:`, error);
         throw error;
@@ -36,7 +36,7 @@ export const deleteBook = async (bookId) => {
 };
 export const updateBook = async (bookId, bookData) => {
     try {
-        // Gọi API PUT /api/books/:id
+        
         const response = await axios.put(`${API_BASE_URL}/books/${bookId}`, bookData);
         return response.data;
     } catch (error) {

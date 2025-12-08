@@ -1,4 +1,4 @@
-// frontend/src/components/LoanRequestForm.jsx
+
 import React, { useState, useEffect } from 'react';
 import { requestLoan } from '../services/loanService.js';
 import { useAuth } from './AuthContext.jsx';

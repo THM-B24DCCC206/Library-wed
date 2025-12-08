@@ -7,10 +7,9 @@ const initialBookState = {
   title: '',
   author: '',
   category_id: null, 
-  isbn: '',
   total_quantity: 1,
   description: '',
-  cover_url: 'https://via.placeholder.com/150/0e842e',
+  cover_url: '',
 };
 
 const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
@@ -31,11 +30,10 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
       data.id = incoming.id;
       data.title = incoming.title || '';
       data.author = incoming.author || '';
-      data.isbn = incoming.isbn || incoming.ISBN || '';
       // prefer total_quantity, nếu không có thì fallback vào available_quantity
       data.total_quantity = incoming.total_quantity ?? incoming.totalQuantity ?? incoming.total ?? incoming.available_quantity ?? 1;
       data.description = incoming.description || '';
-      data.cover_url = incoming.cover_url || incoming.coverImageUrl || initialBookState.cover_url;
+      data.cover_url = incoming.cover_url || incoming.coverImageUrl || '';
 
       // Nếu backend trả category_id thì dùng thẳng, còn nếu chỉ có category_name sẽ map sau khi load categories
       data.category_id = incoming.category_id ?? null;
@@ -102,7 +100,7 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
           value={formData.title}
           onChange={handleChange}
           required
-          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
+          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
         />
       </div>
 
@@ -115,7 +113,7 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
           value={formData.author}
           onChange={handleChange}
           required
-          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
+          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
         />
       </div>
 
@@ -126,7 +124,7 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
           name="category_id"
           value={formData.category_id ?? ''}
           onChange={handleChange}
-          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
+          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
         >
           {categories.length === 0 ? (
             <option value="">(Không có thể loại)</option>
@@ -138,30 +136,31 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
         </select>
       </div>
 
-      {/* Số lượng và ISBN (Trên cùng một dòng) */}
-      <div className="flex space-x-4">
-        <div className="flex-1">
-          <label className="block text-sm font-medium text-gray-700">Số lượng *</label>
-          <input
-              type="number"
-              name="total_quantity"
-              value={formData.total_quantity}
-              onChange={handleChange}
-              required
-              min="1"
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
-            />
-        </div>
-        <div className="flex-1">
-          <label className="block text-sm font-medium text-gray-700">Mã ISBN</label>
-          <input
-            type="text"
-            name="isbn"
-            value={formData.isbn}
-            onChange={handleChange}
-            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+      {/* Số lượng */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Số lượng *</label>
+        <input
+          type="number"
+          name="total_quantity"
+          value={formData.total_quantity}
+          onChange={handleChange}
+          required
+          min="1"
+          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
+        />
+      </div>
+
+      {/* URL Ảnh Bìa */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700">URL Ảnh Bìa</label>
+        <input
+          type="url"
+          name="cover_url"
+          value={formData.cover_url}
+          onChange={handleChange}
+          placeholder="https://example.com/book-cover.jpg"
+          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
+        />
       </div>
       
       {/* Mô tả */}
@@ -171,8 +170,8 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
           name="description"
           value={formData.description}
           onChange={handleChange}
-          rows="3"
-          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
+          rows="4"
+          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
         ></textarea>
       </div>
       

@@ -1,4 +1,4 @@
-// frontend/src/pages/BookDetailPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import LoanRequestForm from '../components/LoanRequestForm.jsx'; 
@@ -13,7 +13,6 @@ const BookDetailPage = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    // Dữ liệu chi tiết mẫu (dùng tạm nếu thiếu từ DB)
     const mockDetails = {
         publisher: "Nhà xuất bản Văn Học",
         company: "SBOOKS",

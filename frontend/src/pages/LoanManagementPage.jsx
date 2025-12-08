@@ -1,4 +1,4 @@
-// frontend/src/pages/LoanManagementPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import { getLoans, updateLoanStatus, processReturn } from '../services/loanService.js';
 
@@ -8,8 +8,7 @@ const LoanManagementPage = () => {
     const [filterStatus, setFilterStatus] = useState('All');
     const [searchTerm, setSearchTerm] = useState('');
     const [returnModalOpen, setReturnModalOpen] = useState(false);
-    const [selectedLoan, setSelectedLoan] = useState(null); // kept but modal not used
-
+    const [selectedLoan, setSelectedLoan] = useState(null); 
     // --- FETCH LOANS ---
     const fetchLoans = async () => {
         setIsLoading(true);
@@ -53,8 +52,7 @@ const LoanManagementPage = () => {
         }
     };
 
-    // --- HANDLE PARTIAL RETURN CONFIRM ---
-    // no partial-return modal in original flow
+    
 
     const getStatusBadge = (status) => {
         const configs = {

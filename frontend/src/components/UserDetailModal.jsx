@@ -1,12 +1,6 @@
-// src/components/UserDetailModal.jsx (Đã sửa import)
-import React from 'react';
-import Modal from './Modal.jsx'; // SỬA: Import ngay bên cạnh trong components
 
-// Dữ liệu mẫu về lịch sử mượn
-const mockLoanHistory = [
-    { id: 1, bookTitle: "Lữ Khách Ven Đường", borrowDate: "2024-11-01", expectedReturn: "2024-12-01", status: "Đang mượn" },
-    { id: 2, bookTitle: "Góc Sân và Khoảng Trời", borrowDate: "2024-10-15", expectedReturn: "2024-11-15", status: "Đã trả" },
-];
+import React from 'react';
+import Modal from './Modal.jsx'; 
 
 const UserDetailModal = ({ user, isOpen, onClose }) => {
     if (!user) return null; 

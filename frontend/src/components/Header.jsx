@@ -1,10 +1,9 @@
 // frontend/src/components/Header.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext.jsx'; 
 import { useSearch } from '../components/SearchContext.jsx';
-import UserProfileMenu from './UserProfileMenu'; 
-import { getCategories } from '../services/categoryService';
+import UserProfileMenu from './UserProfileMenu';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -14,31 +13,6 @@ const Header = () => {
   const { setSearchTerm } = useSearch(); 
   
   const [localSearchTerm, setLocalSearchTerm] = useState('');
-  const [categories, setCategories] = useState([{ value: '', name: 'Tất cả' }]);
-
-  useEffect(() => {
-    let mounted = true;
-    const load = async () => {
-      try {
-        const data = await getCategories();
-        if (!mounted) return;
-        if (Array.isArray(data) && data.length > 0) {
-          const normalized = data.map(cat => ({
-            value: cat.category_id ?? cat.id ?? cat.value ?? '',
-            name: cat.category_name ?? cat.name ?? String(cat.value ?? cat.category_id ?? cat.id ?? ''),
-          }));
-          setCategories([{ value: '', name: 'Tất cả' }, ...normalized]);
-        } else {
-          setCategories([{ value: '', name: 'Tất cả' }]);
-        }
-      } catch (err) {
-        console.error('Lỗi khi load categories trong Header:', err);
-        setCategories([{ value: '', name: 'Tất cả' }]);
-      }
-    };
-    load();
-    return () => { mounted = false; };
-  }, []);
 
   // Hàm xử lý thay đổi khi người dùng gõ
   const handleInputChange = (e) => {
@@ -67,28 +41,26 @@ const Header = () => {
         </Link>
         
         {/* 2. Thanh tìm kiếm trung tâm */}
-        <form onSubmit={handleSearchSubmit} className="flex-grow flex items-center bg-white rounded-lg shadow-md max-w-2xl mx-8">
-            
-            {/* Lựa chọn Thể loại */}
-            <select name="category" className="p-3 bg-gray-100 text-gray-700 rounded-l-lg border-r border-gray-200 focus:outline-none">
-              {Array.isArray(categories) && categories.map(cat => (
-                <option key={cat.value} value={cat.value}>{cat.name}</option>
-              ))}
-            </select>
+        <form onSubmit={handleSearchSubmit} className="flex-grow flex items-center bg-white rounded-full shadow-lg max-w-2xl mx-8 px-4 py-2 hover:shadow-xl transition-shadow duration-300">
 
-            {/* Ô tìm kiếm: Controlled Component */}
+            {/* Icon tìm kiếm */}
+            <svg className="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+
+            {/* Ô tìm kiếm */}
             <input 
               type="text" 
               name="searchTerm"
-              placeholder="Tìm kiếm tài liệu..." 
+              placeholder="Tìm kiếm sách, tác giả..." 
               value={localSearchTerm}
               onChange={handleInputChange} 
-              className="flex-grow p-3 text-gray-800 focus:outline-none"
+              className="flex-grow p-2 text-gray-800 focus:outline-none bg-transparent text-sm"
             />
             
             {/* Nút Tìm kiếm */}
-            <button type="submit" className="p-3 text-gray-500 hover:text-indigo-600 transition duration-150">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <button type="submit" className="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition duration-150 font-medium text-sm">
+                Tìm
             </button>
         </form>
 

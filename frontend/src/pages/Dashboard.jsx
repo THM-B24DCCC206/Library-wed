@@ -1,4 +1,4 @@
-// src/pages/Dashboard.jsx
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getBooks } from '../services/bookService';
@@ -30,7 +30,7 @@ const Dashboard = () => {
       setUsersCount(Array.isArray(users) ? users.length : 0);
       setCategoriesCount(Array.isArray(categories) ? categories.length : 0);
 
-      // borrowedCount = total quantity of loans with status 'Approved'
+      
       const approvedLoans = (Array.isArray(allLoans) ? allLoans : []).filter(l => l.status === 'Approved');
       const borrowedSum = approvedLoans.reduce((sum, l) => sum + (l.quantity || 0), 0);
       setBorrowedCount(borrowedSum);
@@ -38,7 +38,7 @@ const Dashboard = () => {
       const pending = (Array.isArray(allLoans) ? allLoans : []).filter(l => l.status === 'Pending').length;
       setPendingRequests(pending);
 
-      // Recent activity: take last 6 loans and format
+    
       const recent = (Array.isArray(allLoans) ? allLoans : []).slice(0, 6).map(l => ({
         text: `${l.username || 'Người dùng'} - ${l.book_title || 'Sách'}`,
         time: l.borrow_date ? new Date(l.borrow_date).toLocaleString('vi-VN') : '',

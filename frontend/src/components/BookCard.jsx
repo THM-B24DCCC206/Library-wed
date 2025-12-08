@@ -1,19 +1,18 @@
-// src/components/BookCard.jsx
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
  * Component hiển thị thông tin sách dưới dạng thẻ (Card)
- * @param {object} book - Dữ liệu sách (từ API Backend).
- * @param {function} onBorrow - Hàm xử lý khi người dùng bấm nút Mượn.
- * @param {boolean} isAdminView - Nếu true, hiển thị nút Quản lý.
+ * @param {object} book 
+ * @param {function} onBorrow 
+ * @param {boolean} isAdminView 
  */
 const BookCard = ({ book, onBorrow, onManage, isAdminView = false }) => {
     const quantity = book.available_quantity || 0; 
     const isOutOfStock = quantity <= 0;
 
     return (
-        // Thẻ bao bọc: Hiệu ứng "nổi" khi di chuột
         <div className="group bg-white rounded-xl shadow-lg hover:shadow-2xl 
                         transform hover:-translate-y-1 transition-all duration-300 
                         overflow-hidden border border-gray-100 cursor-pointer">

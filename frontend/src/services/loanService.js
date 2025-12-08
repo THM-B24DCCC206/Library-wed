@@ -63,3 +63,16 @@ export const processReturn = async (loanId, quantity = null) => {
         throw error;
     }
 };
+
+/**
+ * Cập nhật ngày trả của loan
+ */
+export const updateDueDate = async (loanId, dueDate) => {
+    try {
+        const response = await axios.patch(`${API_BASE_URL}/loans/${loanId}/due`, { dueDate });
+        return response.data;
+    } catch (error) {
+        console.error(`Lỗi khi cập nhật ngày trả ID ${loanId}:`, error);
+        throw error;
+    }
+};

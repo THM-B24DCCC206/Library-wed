@@ -1,4 +1,4 @@
-// frontend/src/pages/CategoryManagementPage.jsx
+
 import React, { useEffect, useState } from 'react';
 import Modal from '../components/Modal.jsx';
 import { getCategories, createCategory, updateCategory, deleteCategory } from '../services/categoryService.js';

@@ -147,3 +147,14 @@ exports.getAll = async (status = null) => {
         throw error;
     }
 };
+
+    // --- HÀM 5: CẬP NHẬT NGÀY TRẢ (due_date) ---
+    exports.updateDueDate = async (loanId, newDueDate) => {
+        try {
+            const [result] = await pool.query('UPDATE Loans SET due_date = ? WHERE loan_id = ?', [newDueDate, loanId]);
+            return result.affectedRows;
+        } catch (error) {
+            console.error('LỖI SERVER (models/Loan.updateDueDate):', error.sqlMessage || error.message);
+            throw error;
+        }
+    };

@@ -2,13 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../components/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { getLoans } from '../services/loanService';
+import { updateUser } from '../services/userService';
 
 const UserDashboard = () => {
-  const { user, isLoggedIn, signOut } = useAuth();
+  const { user, isLoggedIn, signOut, updateUserProfile } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('profile');
   const [loans, setLoans] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [formData, setFormData] = useState({
+    username: user?.username || '',
+    email: user?.email || '',
+    phone: user?.phone || '',
+    address: user?.address || '',
+  });
 
   // Redirect nếu chưa đăng nhập
   if (!isLoggedIn) {
@@ -42,6 +51,36 @@ const UserDashboard = () => {
   const handleLogout = () => {
     signOut();
     navigate('/login');
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      await updateUser(user.id, {
+        username: formData.username,
+        email: formData.email,
+        phone: formData.phone,
+        address: formData.address,
+      });
+      // Cập nhật user trong AuthContext
+      updateUserProfile({
+        username: formData.username,
+        email: formData.email,
+        phone: formData.phone,
+        address: formData.address,
+      });
+      alert('Cập nhật thông tin thành công!');
+      setIsEditing(false);
+    } catch (error) {
+      alert('Cập nhật thất bại: ' + (error.response?.data?.message || error.message));
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const getAvatarColor = (name) => {
@@ -119,47 +158,97 @@ const UserDashboard = () => {
         {/* PROFILE TAB */}
         {activeTab === 'profile' && (
           <div className="bg-white rounded-xl shadow-lg p-8">
-            <h1 className="text-3xl font-bold text-gray-800 mb-8">Thông tin cá nhân</h1>
+            <div className="flex items-center justify-between mb-8">
+              <h1 className="text-3xl font-bold text-gray-800">Thông tin cá nhân</h1>
+              <button
+                onClick={() => {
+                  if (isEditing) {
+                    setFormData({
+                      username: user?.username || '',
+                      email: user?.email || '',
+                      phone: user?.phone || '',
+                      address: user?.address || '',
+                    });
+                    setIsEditing(false);
+                  } else {
+                    setIsEditing(true);
+                  }
+                }}
+                className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span>{isEditing ? 'Hủy' : 'Chỉnh sửa'}</span>
+              </button>
+            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               
               {/* Họ và tên */}
               <div>
                 <label className="block text-sm font-medium text-gray-600 mb-2">Họ và tên</label>
-                <p className="text-lg text-gray-800 font-semibold">{user.username}</p>
+                {isEditing ? (
+                  <input type="text" name="username" value={formData.username} onChange={handleInputChange}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 outline-none" />
+                ) : (
+                  <p className="text-lg text-gray-800 font-semibold">{user.username}</p>
+                )}
               </div>
 
               {/* Email */}
               <div>
                 <label className="block text-sm font-medium text-gray-600 mb-2">Email</label>
-                <p className="text-lg text-gray-800 font-semibold">{user.email}</p>
+                {isEditing ? (
+                  <input type="email" name="email" value={formData.email} onChange={handleInputChange}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 outline-none" />
+                ) : (
+                  <p className="text-lg text-gray-800 font-semibold">{user.email}</p>
+                )}
               </div>
 
               {/* Số điện thoại */}
               <div>
                 <label className="block text-sm font-medium text-gray-600 mb-2">Số điện thoại</label>
-                <p className="text-lg text-gray-800 font-semibold">{user.phone || 'Chưa cập nhật'}</p>
-              </div>
-
-              {/* Mã sinh viên */}
-              <div>
-                <label className="block text-sm font-medium text-gray-600 mb-2">Mã sinh viên</label>
-                <p className="text-lg text-gray-800 font-semibold">{'Chưa cập nhật'}</p>
+                {isEditing ? (
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="Nhập số điện thoại" />
+                ) : (
+                  <p className="text-lg text-gray-800 font-semibold">{user.phone || 'Chưa cập nhật'}</p>
+                )}
               </div>
 
               {/* Địa chỉ */}
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium text-gray-600 mb-2">Địa chỉ</label>
-                <p className="text-lg text-gray-800 font-semibold">{'Chưa cập nhật'}</p>
-              </div>
-
-              {/* Chưa cấp nhật */}
-              <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-600 mb-2">Chưa cấp nhật</label>
-                <p className="text-lg text-gray-800 font-semibold">{'Chưa cập nhật'}</p>
+                {isEditing ? (
+                  <input type="text" name="address" value={formData.address} onChange={handleInputChange}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="Nhập địa chỉ" />
+                ) : (
+                  <p className="text-lg text-gray-800 font-semibold">{formData.address || 'Chưa cập nhật'}</p>
+                )}
               </div>
 
             </div>
+
+            {isEditing && (
+              <div className="flex space-x-4 mt-8 pt-8 border-t border-gray-200">
+                <button onClick={handleSave} disabled={isSaving} className="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 disabled:bg-green-400 transition font-medium">
+                  💾 {isSaving ? 'Đang lưu...' : 'Lưu thay đổi'}
+                </button>
+                <button onClick={() => {
+                  setFormData({
+                    username: user?.username || '',
+                    email: user?.email || '',
+                    phone: user?.phone || '',
+                    address: user?.address || '',
+                  });
+                  setIsEditing(false);
+                }} disabled={isSaving} className="flex-1 bg-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-400 disabled:bg-gray-200 transition font-medium">
+                  ❌ Hủy
+                </button>
+              </div>
+            )}
           </div>
         )}
 

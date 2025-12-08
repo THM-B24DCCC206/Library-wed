@@ -48,3 +48,20 @@ exports.getLoans = async (req, res) => {
         res.status(500).json({ message: 'Lỗi server khi lấy danh sách loans.' });
     }
 };
+
+// [PATCH] Cập nhật ngày trả (due_date)
+exports.updateDueDate = async (req, res) => {
+    try {
+        const loanId = req.params.id;
+        const { dueDate } = req.body; // expect YYYY-MM-DD or datetime string
+        if (!dueDate) return res.status(400).json({ message: 'dueDate là bắt buộc.' });
+
+        const affected = await Loan.updateDueDate(loanId, dueDate);
+        if (affected === 0) return res.status(404).json({ message: 'Không tìm thấy loan để cập nhật.' });
+
+        res.status(200).json({ message: 'Cập nhật ngày trả thành công.' });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Lỗi server khi cập nhật ngày trả.' });
+    }
+};

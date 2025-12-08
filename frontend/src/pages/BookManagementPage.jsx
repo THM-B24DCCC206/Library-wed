@@ -10,15 +10,14 @@ const BookManagementPage = () => {
     const [books, setBooks] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false); 
-    const [editingBook, setEditingBook] = useState(null); // Lưu trữ sách đang chỉnh sửa
+    const [editingBook, setEditingBook] = useState(null); 
     const [searchTerm, setSearchTerm] = useState('');
 
-    // --- LOGIC TẢI DỮ LIỆU TỪ API ---
+ 
     const fetchBooks = async () => {
         setIsLoading(true);
         try {
             const data = await getBooks();
-            // Đảm bảo data là mảng
             setBooks(Array.isArray(data) ? data : []);
         } catch (error) {
             console.error("Lỗi tải dữ liệu sách:", error);
@@ -32,21 +31,19 @@ const BookManagementPage = () => {
         fetchBooks();
     }, []);
 
-    // --- HÀM QUẢN LÝ MODAL VÀ CRUD ---
-
     // 1. Mở Modal cho chế độ Thêm mới
     const handleAddNew = () => {
         setEditingBook(null); 
         setIsModalOpen(true);
     };
 
-    // 2. Mở Modal cho chế độ Chỉnh sửa (Đã khắc phục lỗi ReferenceError)
+    // 2. Mở Modal cho chế độ Chỉnh sửa 
     const handleEdit = (book) => {
         setEditingBook(book); 
         setIsModalOpen(true);
     };
 
-    // 3. Xử lý Submit Form (Thêm mới hoặc Chỉnh sửa)
+    // 3. Xử lý Submit Form 
     const handleFormSubmit = async (formData, isEditing) => {
         try {
             if (isEditing) {
@@ -56,7 +53,7 @@ const BookManagementPage = () => {
                 await addBook(formData);
                 alert('Thêm sách mới thành công!');
             }
-            fetchBooks(); // Tải lại danh sách sau khi thay đổi
+            fetchBooks(); 
         } catch (error) {
             alert(`Lưu dữ liệu thất bại. Lỗi: ${error.response?.data?.message || 'Lỗi kết nối.'}`);
         } finally {
@@ -64,7 +61,7 @@ const BookManagementPage = () => {
         }
     };
     
-    // 4. Xử lý Tìm kiếm Frontend
+    // 4. Xử lý Tìm kiếm 
     const handleSearch = (term) => {
         setSearchTerm(term);
     };

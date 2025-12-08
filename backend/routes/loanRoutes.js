@@ -11,10 +11,13 @@ router.post('/return', loanController.returnBook);
 // 2. Người dùng gửi yêu cầu mượn
 router.post('/', loanController.requestLoan);
 
-// 3. Admin lấy danh sách yêu cầu chờ duyệt (GET /api/loans?status=Pending)
+// 3. Admin lấy danh sách yêu cầu chờ duyệt 
 router.get('/', loanController.getLoans);
 
 // 4. Admin duyệt/từ chối yêu cầu (Cập nhật trạng thái)
 router.patch('/:id/status', loanController.updateLoanStatus);
+
+// 5. Cập nhật ngày trả (due_date)
+router.patch('/:id/due', loanController.updateDueDate);
 
 module.exports = router;

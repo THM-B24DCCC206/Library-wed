@@ -12,17 +12,17 @@ const Modal = ({ isOpen, onClose, title, children }) => {
     >
       {/* Modal Content */}
       <div 
-        className="bg-white rounded-lg shadow-2xl max-w-lg w-full mx-4 transform transition-all sm:my-8 sm:align-middle sm:max-w-xl"
+        className="bg-white rounded-lg shadow-2xl max-w-2xl w-full mx-4 transform transition-all sm:my-8 sm:align-middle"
         onClick={e => e.stopPropagation()} // Ngăn chặn sự kiện click lan truyền ra backdrop
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200">
-          <h3 className="text-xl font-semibold text-gray-900">
+        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+          <h3 className="text-2xl font-semibold text-gray-900">
             {title}
           </h3>
           <button 
             type="button" 
-            className="text-gray-400 hover:text-gray-600" 
+            className="text-gray-400 hover:text-gray-600 text-2xl" 
             onClick={onClose}
           >
             &times; {/* Ký tự 'x' lớn */}
@@ -30,7 +30,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
         </div>
         
         {/* Body */}
-        <div className="p-6">
+        <div className="p-8">
           {children} {/* Nội dung của Form sẽ nằm ở đây */}
         </div>
       </div>

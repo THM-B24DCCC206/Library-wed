@@ -24,6 +24,16 @@ export const AuthProvider = ({ children }) => {
         setUser(userData); 
     };
 
+    // Hàm cập nhật thông tin user
+    const updateUserProfile = (updatedData) => {
+        if (user) {
+            const updatedUser = { ...user, ...updatedData };
+            setUser(updatedUser);
+            // Lưu vào sessionStorage để dữ liệu persist
+            sessionStorage.setItem('user', JSON.stringify(updatedUser));
+        }
+    };
+
     // Hàm gọi khi Đăng xuất
     const signOut = () => {
         logout(); 
@@ -40,7 +50,8 @@ export const AuthProvider = ({ children }) => {
             value={{ 
                 user, 
                 signIn, 
-                signOut, 
+                signOut,
+                updateUserProfile,
                 isLoggedIn: !!user, 
                 role: user ? user.role : 'Guest' 
             }}
