@@ -1,4 +1,4 @@
-// backend/controllers/categoryController.js
+
 const Category = require('../models/Category');
 
 exports.getCategories = async (req, res) => {
@@ -31,7 +31,6 @@ exports.createCategory = async (req, res) => {
         res.status(201).json({ id, message: 'Thêm thể loại thành công.' });
     } catch (error) {
         console.error('Lỗi khi tạo category:', error);
-        // Handle duplicate key
         if (error && error.code === 'ER_DUP_ENTRY') {
             return res.status(400).json({ message: 'Tên thể loại đã tồn tại.' });
         }

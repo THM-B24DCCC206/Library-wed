@@ -26,7 +26,7 @@ const Dashboard = () => {
         getLoans(),
       ]);
 
-      setBooksCount(Array.isArray(books) ? books.length : 0);
+      setBooksCount(Array.isArray(books) ? books.reduce((sum, b) => sum + (b.available_quantity || 0), 0) : 0);
       setUsersCount(Array.isArray(users) ? users.length : 0);
       setCategoriesCount(Array.isArray(categories) ? categories.length : 0);
 

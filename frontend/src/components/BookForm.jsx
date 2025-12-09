@@ -1,4 +1,4 @@
-// src/components/Book/BookForm.jsx
+
 import React, { useState, useEffect } from 'react';
 import { getCategories } from '../services/categoryService.js';
 
@@ -15,7 +15,6 @@ const initialBookState = {
 const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
   const [formData, setFormData] = useState(initialBookState);
   const isEditing = !!bookToEdit; 
-  // Lấy dữ liệu sách hiện tại nếu đang chỉnh sửa
   useEffect(() => {
     let mounted = true;
     const applyEdit = async () => {
@@ -24,18 +23,17 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
         return;
       }
 
-      // Nếu đang chỉnh sửa, map dữ liệu trả về từ backend sang formData
       const incoming = bookToEdit || {};
       const data = { ...initialBookState };
       data.id = incoming.id;
       data.title = incoming.title || '';
       data.author = incoming.author || '';
-      // prefer total_quantity, nếu không có thì fallback vào available_quantity
+      
       data.total_quantity = incoming.total_quantity ?? incoming.totalQuantity ?? incoming.total ?? incoming.available_quantity ?? 1;
       data.description = incoming.description || '';
       data.cover_url = incoming.cover_url || incoming.coverImageUrl || '';
 
-      // Nếu backend trả category_id thì dùng thẳng, còn nếu chỉ có category_name sẽ map sau khi load categories
+     
       data.category_id = incoming.category_id ?? null;
 
       setFormData(data);
@@ -46,7 +44,7 @@ const BookForm = ({ bookToEdit, onSubmit, onClose }) => {
     return () => { mounted = false; };
   }, [bookToEdit, isEditing]);
 
-  // Load categories for select
+  
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     let mounted = true;

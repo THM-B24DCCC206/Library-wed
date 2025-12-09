@@ -1,23 +1,38 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Modal from './Modal.jsx'; 
+import { getLoans } from '../services/loanService.js';
 
 const UserDetailModal = ({ user, isOpen, onClose }) => {
-    if (!user) return null; 
+    const [history, setHistory] = useState([]);
 
-    const history = mockLoanHistory; 
+    useEffect(() => {
+        if (user && isOpen) {
+            const loadLoanHistory = async () => {
+                try {
+                    const loans = await getLoans();
+                    setHistory(loans);
+                } catch (error) {
+                    console.error('Lỗi tải lịch sử mượn:', error);
+                    setHistory([]);
+                }
+            };
+            loadLoanHistory();
+        }
+    }, [user, isOpen]);
+
+    if (!user) return null; 
     
     return (
         <Modal 
             isOpen={isOpen} 
             onClose={onClose} 
-            title={`Chi tiết Độc giả: ${user.name}`}
+            title={`Chi tiết Độc giả`}
         >
             <div className="space-y-4">
                 {/* Thông tin chung */}
                 <div className="border-b pb-3">
                     <p className="text-lg font-semibold text-gray-700">Thông tin chung</p>
-                    <p className ="text-sm" >Mã độc giả: <span className="font-medium text-indigo-600">{user.studentId}</span></p>
                     <p className="text-sm">Email: {user.email}</p>
                     <p className="text-sm">Sách đang mượn: <span className="font-medium text-red-600">{user.loanCount}</span></p>
                 </div>
@@ -35,15 +50,21 @@ const UserDetailModal = ({ user, isOpen, onClose }) => {
                                 </tr>
                             </thead>
                             <tbody className="bg-white divide-y divide-gray-200">
-                                {history.map((item) => (
-                                    <tr key={item.id}>
-                                        <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.bookTitle}</td>
-                                        <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-600">{item.borrowDate}</td>
-                                        <td className={`px-4 py-2 whitespace-nowrap text-sm font-semibold ${item.status === 'Đang mượn' ? 'text-orange-500' : 'text-green-500'}`}>
-                                            {item.status}
-                                        </td>
+                                {history && history.length > 0 ? (
+                                    history.map((item) => (
+                                        <tr key={item.id}>
+                                            <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.book_title || item.bookTitle}</td>
+                                            <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-600">{item.borrow_date || item.borrowDate}</td>
+                                            <td className={`px-4 py-2 whitespace-nowrap text-sm font-semibold ${item.status === 'Approved' ? 'text-orange-500' : 'text-green-500'}`}>
+                                                {item.status}
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan="3" className="px-4 py-2 text-center text-sm text-gray-500">Không có dữ liệu</td>
                                     </tr>
-                                ))}
+                                )}
                             </tbody>
                         </table>
                     </div>

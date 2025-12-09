@@ -1,7 +1,7 @@
 
 const db = require('../config/db');
 
-// --- HÀM FIND ALL (Lấy danh sách Sách) ---
+
 exports.findAll = async () => {
     try {
         
@@ -25,7 +25,7 @@ exports.findAll = async () => {
     }
 };
 
-// --- HÀM CREATE (Thêm Sách Mới) ---
+
 exports.create = async ({ title, author, category_id, total_quantity, cover_url }) => {
     const [result] = await db.query(
         `INSERT INTO Books 
@@ -36,13 +36,13 @@ exports.create = async ({ title, author, category_id, total_quantity, cover_url 
     return result.insertId;
 };
 
-// --- HÀM FIND BY ID (Lấy chi tiết 1 cuốn sách) ---
+
 exports.findById = async (id) => {
     const [rows] = await db.query('SELECT * FROM Books WHERE book_id = ?', [id]);
     return rows[0];
 };
 
-// --- HÀM UPDATE (Sửa thông tin sách) ---
+
 exports.update = async (id, { title, author, category_id, total_quantity, available_quantity, is_active, cover_url }) => {
     const [result] = await db.query(
         `UPDATE Books SET 
@@ -54,7 +54,7 @@ exports.update = async (id, { title, author, category_id, total_quantity, availa
     return result.affectedRows; 
 };
 
-// --- HÀM DELETE (Xóa logic - Ẩn sách) ---
+
 exports.delete = async (id) => {
     const [result] = await db.query('UPDATE Books SET is_active = FALSE WHERE book_id = ?', [id]);
     return result.affectedRows;

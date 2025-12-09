@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
- * Component hiển thị thông tin sách dưới dạng thẻ (Card)
+ 
  * @param {object} book 
  * @param {function} onBorrow 
  * @param {boolean} isAdminView 
@@ -51,7 +51,6 @@ const BookCard = ({ book, onBorrow, onManage, isAdminView = false }) => {
                 {/* --- Khu vực Nút Hành động --- */}
                 <div className="mt-4">
                     {isAdminView ? (
-                        // ADMIN VIEW: Nút Quản lý/Chỉnh sửa
                         <div className="flex space-x-2">
                             <button
                                 onClick={() => onManage(book)}
@@ -67,7 +66,7 @@ const BookCard = ({ book, onBorrow, onManage, isAdminView = false }) => {
                             </button>
                         </div>
                     ) : (
-                        // CLIENT VIEW: Nút Mượn ngay
+                        //  Nút Mượn ngay
                         <button
                             onClick={() => onBorrow(book.id)}
                             disabled={isOutOfStock}

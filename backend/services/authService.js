@@ -1,24 +1,21 @@
-// backend/services/authService.js
+
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const pool = require('../config/db'); // Đường dẫn đến kết nối MySQL
+const pool = require('../config/db'); 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_dev'; 
 
 // --- 1. Đăng ký User mới ---
 exports.registerUser = async (username, email, password, phone) => {
-    // Mã hóa mật khẩu
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
     try {
         const [result] = await pool.query(
-            // CHÚ Ý: Bảng Users của bạn phải có các cột này:
             'INSERT INTO Users (username, email, password, phone, role, join_date) VALUES (?, ?, ?, ?, "User", CURDATE())',
             [username, email, hashedPassword, phone]
         );
         return result.insertId;
     } catch (error) {
-        // Xử lý lỗi trùng lặp (nếu Email/Username/Phone đã UNIQUE)
         if (error.code === 'ER_DUP_ENTRY') {
             throw new Error('Email hoặc Tên đăng nhập đã được sử dụng.');
         }

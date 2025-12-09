@@ -55,6 +55,16 @@ const BookCatalogPage = () => {
 
     const handleLoanSuccess = (message) => {
         setLoanMessage(message);
+        // Cập nhật lại sách sau khi mượn thành công
+        const fetchBooks = async () => {
+            try {
+                const data = await getBooks();
+                setBooks(Array.isArray(data) ? data : []); 
+            } catch (error) {
+                console.error("Lỗi tải sách từ API:", error);
+            }
+        };
+        fetchBooks();
     };
 
     return (

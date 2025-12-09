@@ -1,7 +1,6 @@
-// backend/controllers/userController.js
+
 const User = require('../models/User');
 
-// [GET] Lấy danh sách tất cả user
 exports.getUsers = async (req, res) => {
     try {
         const users = await User.findAll();
@@ -12,7 +11,6 @@ exports.getUsers = async (req, res) => {
     }
 };
 
-// [GET] Lấy thông tin 1 user
 exports.getUserById = async (req, res) => {
     try {
         const userId = req.params.id;
@@ -46,7 +44,7 @@ exports.updateUser = async (req, res) => {
     }
 };
 
-// [DELETE] Xóa user (soft delete)
+// [DELETE] Xóa user
 exports.deleteUser = async (req, res) => {
     try {
         const userId = req.params.id;

@@ -1,58 +1,51 @@
 // backend/models/Loan.js
 const pool = require('../config/db');
 
-// --- HÀM 1: XỬ LÝ YÊU CẦU MƯỢN (Đảm bảo tồn kho và quota) ---
+
 exports.request = async (bookId, userId, quantity, dueDate) => {
-    const connection = await pool.getConnection(); // Lấy một kết nối
-    await connection.beginTransaction(); // BẮT ĐẦU GIAO DỊCH
+    const connection = await pool.getConnection(); 
+    await connection.beginTransaction(); 
 
     try {
-        // 1. KIỂM TRA QUOTA ĐỘC GIẢ
         const [userRows] = await connection.query('SELECT loan_quota, current_loans FROM Users WHERE user_id = ?', [userId]);
         const user = userRows[0];
         if (!user || user.current_loans + quantity > user.loan_quota) {
             throw new Error('Độc giả đã vượt quá hạn mức mượn.');
         }
 
-        // 2. KIỂM TRA TỒN KHO SÁCH
         const [bookRows] = await connection.query('SELECT available_quantity FROM Books WHERE book_id = ?', [bookId]);
         const book = bookRows[0];
         if (!book || book.available_quantity < quantity) {
             throw new Error('Số lượng sách yêu cầu mượn không đủ trong kho.');
         }
 
-        // 3. GHI NHẬN GIAO DỊCH VÀO BẢNG LOANS (Pending)
         const [loanResult] = await connection.query(
             'INSERT INTO Loans (book_id, user_id, quantity, borrow_date, due_date, status) VALUES (?, ?, ?, NOW(), ?, "Pending")',
             [bookId, userId, quantity, dueDate]
         );
         
-        await connection.commit(); // GỬI: Nếu tất cả OK
+        await connection.commit(); 
         return loanResult.insertId;
 
     } catch (error) {
-        await connection.rollback(); // HOÀN TÁC: Nếu có lỗi xảy ra
+        await connection.rollback(); 
         throw error;
     } finally {
-        connection.release(); // Giải phóng kết nối
+        connection.release(); 
     }
 };
 
-// --- HÀM 2: CẬP NHẬT TRẠNG THÁI (DUYỆT/TỪ CHỐI) ---
 exports.updateStatusAndStock = async (loanId, newStatus) => {
     const connection = await pool.getConnection();
     await connection.beginTransaction();
 
     try {
-        // 1. Cập nhật trạng thái Loan
         await connection.query('UPDATE Loans SET status = ? WHERE loan_id = ? AND status = "Pending"', [newStatus, loanId]);
 
         if (newStatus === 'Approved') {
-            // Lấy chi tiết sách và độc giả
             const [loanDetails] = await connection.query('SELECT book_id, user_id, quantity FROM Loans WHERE loan_id = ?', [loanId]);
             const { book_id, user_id, quantity } = loanDetails[0];
 
-            // 2. GIẢM TỒN KHO SÁCH VÀ TĂNG SỐ LƯỢNG MƯỢN CỦA USER
             await connection.query('UPDATE Books SET available_quantity = available_quantity - ? WHERE book_id = ?', [quantity, book_id]);
             await connection.query('UPDATE Users SET current_loans = current_loans + ? WHERE user_id = ?', [quantity, user_id]);
         }
@@ -68,13 +61,12 @@ exports.updateStatusAndStock = async (loanId, newStatus) => {
     }
 };
 
-// --- HÀM 3: XỬ LÝ TRẢ SÁCH ---
+
 exports.processReturn = async (loanId, returnQuantity = null) => {
     const connection = await pool.getConnection();
     await connection.beginTransaction();
 
     try {
-        // Lấy chi tiết loan và đảm bảo loan ở trạng thái 'Approved'
         const [loanRows] = await connection.query('SELECT book_id, user_id, quantity, status FROM Loans WHERE loan_id = ?', [loanId]);
         const loan = loanRows[0];
         if (!loan) throw new Error('Không tìm thấy giao dịch mượn.');
@@ -85,15 +77,12 @@ exports.processReturn = async (loanId, returnQuantity = null) => {
         if (isNaN(qtyToReturn) || qtyToReturn <= 0) throw new Error('Số lượng trả không hợp lệ.');
         if (qtyToReturn > quantity) throw new Error('Số lượng trả không thể lớn hơn số lượng đang mượn.');
 
-        // 1. Cập nhật tồn kho và số lượng mượn của user theo qtyToReturn
         await connection.query('UPDATE Books SET available_quantity = available_quantity + ? WHERE book_id = ?', [qtyToReturn, book_id]);
         await connection.query('UPDATE Users SET current_loans = GREATEST(0, current_loans - ?) WHERE user_id = ?', [qtyToReturn, user_id]);
 
-        // 2. Nếu trả hết -> cập nhật trạng thái Returned và return_date
         if (qtyToReturn >= quantity) {
             await connection.query('UPDATE Loans SET status = "Returned", return_date = NOW() WHERE loan_id = ? AND status = "Approved"', [loanId]);
         } else {
-            // Trả một phần: giảm quantity trong bản ghi loan, giữ status = 'Approved'
             const newQty = quantity - qtyToReturn;
             await connection.query('UPDATE Loans SET quantity = ? WHERE loan_id = ?', [newQty, loanId]);
         }
@@ -109,7 +98,7 @@ exports.processReturn = async (loanId, returnQuantity = null) => {
     }
 };
 
-// --- HÀM 4: LẤY DANH SÁCH LOANS (Cho Admin) ---
+
 exports.getAll = async (status = null) => {
     try {
         let query = `
@@ -148,7 +137,6 @@ exports.getAll = async (status = null) => {
     }
 };
 
-    // --- HÀM 5: CẬP NHẬT NGÀY TRẢ (due_date) ---
     exports.updateDueDate = async (loanId, newDueDate) => {
         try {
             const [result] = await pool.query('UPDATE Loans SET due_date = ? WHERE loan_id = ?', [newDueDate, loanId]);

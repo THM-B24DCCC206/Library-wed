@@ -1,4 +1,4 @@
-// backend/controllers/bookController.js
+
 const Book = require('../models/Book');
 
 // [GET] Lấy danh sách tất cả sách
@@ -12,7 +12,7 @@ exports.getBooks = async (req, res) => {
     }
 };
 
-// [POST] Thêm sách mới
+
 exports.createBook = async (req, res) => {
     try {
         const { title, author, category_id, total_quantity } = req.body;
@@ -23,10 +23,10 @@ exports.createBook = async (req, res) => {
         res.status(500).json({ message: 'Lỗi server khi thêm sách.' });
     }
 };
-// ... (Thêm các hàm update, delete) ...
+
 exports.deleteBook = async (req, res) => {
     try {
-        const bookId = req.params.id; // Lấy ID sách từ URL /api/books/:id
+        const bookId = req.params.id; 
         const affectedRows = await Book.delete(bookId);
 
         if (affectedRows === 0) {
@@ -38,7 +38,7 @@ exports.deleteBook = async (req, res) => {
         res.status(500).json({ message: 'Lỗi server khi xóa sách.' });
     }
 };
-// [PUT] Cập nhật thông tin sách (Cần có để Form Edit hoạt động)
+
 exports.updateBook = async (req, res) => {
     try {
         const bookId = req.params.id;
@@ -54,7 +54,7 @@ exports.updateBook = async (req, res) => {
     }
 };
 
-// [GET] Lấy chi tiết một cuốn sách theo ID
+
 exports.getBookById = async (req, res) => {
     try {
         const bookId = req.params.id;

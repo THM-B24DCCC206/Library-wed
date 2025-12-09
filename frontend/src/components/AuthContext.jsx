@@ -24,12 +24,10 @@ export const AuthProvider = ({ children }) => {
         setUser(userData); 
     };
 
-    // Hàm cập nhật thông tin user
     const updateUserProfile = (updatedData) => {
         if (user) {
             const updatedUser = { ...user, ...updatedData };
             setUser(updatedUser);
-            // Lưu vào sessionStorage để dữ liệu persist
             sessionStorage.setItem('user', JSON.stringify(updatedUser));
         }
     };
@@ -40,7 +38,6 @@ export const AuthProvider = ({ children }) => {
         setUser(null); 
     };
     
-    // Hiển thị trạng thái tải ban đầu
     if (isLoading) {
         return <div className="text-center py-10">Đang kiểm tra phiên đăng nhập...</div>; 
     }
