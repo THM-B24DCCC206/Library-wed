@@ -35,7 +35,7 @@ const LoanManagementPage = () => {
 
     // --- HANDLE STATUS UPDATE ---
     const handleStatusUpdate = async (loanId, newStatus) => {
-        if (!window.confirm(`Bạn có chắc chắn muốn thực hiện hành động này?`)) {
+        if (!window.confirm(`Bạn có chắc chắn ghi nhận trả không?`)) {
             return;
         }
 

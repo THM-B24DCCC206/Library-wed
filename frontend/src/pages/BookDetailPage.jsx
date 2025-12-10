@@ -69,7 +69,7 @@ const BookDetailPage = () => {
                 {/* 1. Vùng Ảnh bìa */}
                 <div className="md:w-1/3 flex-shrink-0">
                     <img 
-                        src={details.cover_url || 'https://via. placeholder.com/400x600?text=No+Image'} 
+                        src={details.cover_url || 'https://via.placeholder.com/400x600?text=No+Image'} 
                         alt={details.title} 
                         className="w-full max-w-sm rounded-xl shadow-2xl mx-auto"
                     />
@@ -123,14 +123,14 @@ const BookDetailPage = () => {
                  </p>
             </div>
 
-            {/* Modal Mượn Sách */}
+            {/* Modal Mươn Sách */}
             <Modal 
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
                 title="📖 Mượn sách"
             >
                 <LoanRequestForm
-                    bookId={details.book_id}
+                    bookId={details.id}
                     bookTitle={details.title}
                     onClose={() => setIsModalOpen(false)}
                     onSuccess={(message) => {

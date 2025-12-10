@@ -72,20 +72,17 @@ const LoanHistoryPage = () => {
     }
   };
 
-  // Xóa 1 mục lịch sử trên giao diện (client-side)
   const handleDeleteLoan = async (loanId) => {
     if (!window.confirm('Bạn có chắc chắn muốn xóa mục lịch sử mượn này không ?')) return;
-    // Hiện tại backend không có endpoint DELETE /api/loans/:id, nên ta xóa client-side
     setLoans(prev => prev.filter(l => l.id !== loanId));
   };
 
   // Thay đổi ngày trả
   const handleEditDueDate = async (loan) => {
-    // Prompt user for new date in YYYY-MM-DD format (prefill current due_date)
     const current = loan.due_date ? new Date(loan.due_date).toISOString().slice(0,10) : '';
     const input = window.prompt('Nhập ngày trả mới (YYYY-MM-DD):', current);
     if (!input) return;
-    // Basic validation YYYY-MM-DD
+
     const iso = input.trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
       alert('Định dạng ngày không hợp lệ. Vui lòng dùng YYYY-MM-DD.');
@@ -93,7 +90,6 @@ const LoanHistoryPage = () => {
     }
     try {
       await updateDueDate(loan.id, iso);
-      // reload loans
       const allLoans = await getLoans();
       const userLoans = allLoans.filter(l => l.user_id === user.id);
       setLoans(userLoans);
@@ -237,7 +233,7 @@ const LoanHistoryPage = () => {
           </div>
         )}
 
-        {/* Modal trả sách sớm (trả một phần hoặc toàn bộ) */}
+        {/* Modal trả sách sớm  */}
         {returnModalOpen && selectedLoan && (
           <PartialReturnModal
             maxQuantity={selectedLoan.quantity}

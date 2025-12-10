@@ -12,7 +12,7 @@ const SearchBox = ({ onSearch, placeholder = "Tìm kiếm tài liệu..." }) => 
     onSearch(newTerm); 
   };
 
-  return (
+  return (  
     <div className="relative w-full">
       <input
         type="text"

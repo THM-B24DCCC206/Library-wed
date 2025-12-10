@@ -1,7 +1,7 @@
 // frontend/src/pages/RegisterPage.jsx
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { register } from '../services/authService'; // 👈 IMPORT SERVICE ĐĂNG KÝ
+import { register } from '../services/authService'; 
 
 const RegisterPage = () => {
     const [username, setUsername] = useState('');
@@ -23,7 +23,6 @@ const RegisterPage = () => {
         }
 
         try {
-            // 👈 GỌI API ĐĂNG KÝ THẬT
             await register(username, email, password, phone); 
             
             alert("Đăng ký thành công! Vui lòng đăng nhập.");

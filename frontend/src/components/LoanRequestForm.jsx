@@ -23,6 +23,7 @@ const LoanRequestForm = ({ bookId, bookTitle, onClose, onSuccess }) => {
                 setUserInfo(u || null);
                 const b = await getBookById(bookId);
                 setBookInfo(b || null);
+                
                 const remainingQuota = (u?.loan_quota ?? 0) - (u?.current_loans ?? 0);
                 const available = b?.available_quantity ?? 0;
                 const allowed = Math.max(0, Math.min(10, remainingQuota, available));
